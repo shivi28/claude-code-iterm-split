@@ -1,0 +1,13 @@
+{
+  "Profiles": [
+    {
+      "Name": "Claude",
+      "Guid": "claude-short-light",
+      "Dynamic Profile Parent Name": "Default",
+      "Background Color": { "Red Component": 0.9804, "Green Component": 0.9725, "Blue Component": 0.9490, "Color Space": "sRGB" },
+      "Foreground Color": { "Red Component": 0.1686, "Green Component": 0.1647, "Blue Component": 0.1490, "Color Space": "sRGB" },
+      "Cursor Color": { "Red Component": 0.7882, "Green Component": 0.3922, "Blue Component": 0.2588, "Color Space": "sRGB" },
+      "Cursor Text Color": { "Red Component": 0.9804, "Green Component": 0.9725, "Blue Component": 0.9490, "Color Space": "sRGB" }
+    }
+  ]
+}

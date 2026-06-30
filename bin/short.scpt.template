@@ -1,0 +1,48 @@
+on run argv
+	-- argv 1 = base64-encoded target directory (no spaces)
+	-- argv 2 = orientation: "v" (side-by-side, default) or "h" (stacked)
+	set b64 to item 1 of argv
+	set orient to "v"
+	if (count of argv) > 1 then set orient to item 2 of argv
+
+	-- @SHORT_PANE@ is replaced by install.sh with the absolute path to short-pane.
+	set shellCmd to "@SHORT_PANE@ " & b64 & " left"
+	set claudeCmd to "@SHORT_PANE@ " & b64 & " right"
+
+	tell application "iTerm2"
+		activate
+		-- Open with the light "Claude" profile. The shell pane starts here; the
+		-- claude pane inherits the same profile via the split, so the claude pane
+		-- is light from the very first frame -> Claude Code auto-detects the light
+		-- theme (dark, readable text) instead of its dark theme.
+		set newWindow to (create window with profile "Claude" command shellCmd)
+		set shellSession to current session of newWindow
+
+		tell shellSession
+			if orient is "h" then
+				set claudeSession to (split horizontally with same profile command claudeCmd)
+			else
+				set claudeSession to (split vertically with same profile command claudeCmd)
+			end if
+		end tell
+
+		-- Recolor the shell pane back to your real Default profile colors
+		-- (the claude pane keeps the light profile). 16-bit components, filled
+		-- in by install.sh from your actual Default profile.
+		tell shellSession
+			set background color to {@SHELL_BG@}
+			set foreground color to {@SHELL_FG@}
+			set cursor color to {@SHELL_CURSOR@}
+			set cursor text color to {@SHELL_BG@}
+		end tell
+
+		-- Resize the shell pane to ~30%, leaving claude at ~70%.
+		if orient is "h" then
+			set total to (rows of shellSession) + (rows of claudeSession)
+			set rows of shellSession to (round (total * 0.3))
+		else
+			set total to (columns of shellSession) + (columns of claudeSession)
+			set columns of shellSession to (round (total * 0.3))
+		end if
+	end tell
+end run

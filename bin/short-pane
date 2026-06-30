@@ -1,0 +1,17 @@
+#!/bin/zsh -l
+# Login shell (-l) so ~/.zprofile is sourced and PATH includes `claude`
+# (e.g. Homebrew). Launched by iTerm2 for each pane of the `short` split.
+#   $1 = base64-encoded target directory (space-safe single token)
+#   $2 = "left" (plain shell) or "right" (run claude)
+# Runs as a real script (shebang), so cd/exec behave correctly and nothing
+# is typed/echoed into an interactive shell.
+
+target="$(printf %s "$1" | base64 -D)"
+cd "$target" 2>/dev/null
+
+if [[ "$2" == "right" ]]; then
+	claude
+fi
+
+# Hand off to a fresh interactive login shell in the same directory.
+exec zsh -l
