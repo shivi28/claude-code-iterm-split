@@ -18,10 +18,12 @@ rm -f "$PROFILES_DIR/claude-short.json"
 
 info "Removing the short() block from ~/.zshrc"
 if grep -qF "$MARKER_START" "$ZSHRC" 2>/dev/null; then
+	# `cat >` rather than `mv` so a symlinked ~/.zshrc is preserved.
 	tmp="$(mktemp)"
 	awk -v s="$MARKER_START" -v e="$MARKER_END" '
 		$0==s {skip=1} !skip {print} $0==e {skip=0}' "$ZSHRC" > "$tmp"
-	mv "$tmp" "$ZSHRC"
+	cat "$tmp" > "$ZSHRC"
+	rm -f "$tmp"
 fi
 
 print -P "%F{green}Done.%f Run  source ~/.zshrc  (and reopen iTerm2) to finish."

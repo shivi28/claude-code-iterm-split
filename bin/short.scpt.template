@@ -15,7 +15,12 @@ on run argv
 		-- claude pane inherits the same profile via the split, so the claude pane
 		-- is light from the very first frame -> Claude Code auto-detects the light
 		-- theme (dark, readable text) instead of its dark theme.
-		set newWindow to (create window with profile "Claude" command shellCmd)
+		try
+			set newWindow to (create window with profile "Claude" command shellCmd)
+		on error errMsg
+			display dialog "The \"Claude\" iTerm2 profile isn't loaded yet." & return & return & "Quit and reopen iTerm2 once (it reads DynamicProfiles at launch), then try \"short\" again." & return & return & "(Detail: " & errMsg & ")" buttons {"OK"} default button "OK" with icon stop
+			return
+		end try
 		set shellSession to current session of newWindow
 
 		tell shellSession
